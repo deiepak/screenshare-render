@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WebRTC Screen Share</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="container">
+        <h1>Screen Sharing App</h1>
+        <div class="card">
+            <!-- Initial View -->
+            <div id="initial-view" class="buttons">
+                <button id="shareBtn" class="btn primary">Share Screen</button>
+                <button id="joinRoomBtn" class="btn secondary">Join Room</button>
+            </div>
+
+            <!-- Join Room View (Hidden initially) -->
+            <div id="join-view" style="display: none;">
+                <input type="text" id="roomCodeInput" placeholder="Enter Room Code" />
+                <div class="buttons">
+                    <button id="confirmJoinBtn" class="btn primary">Join</button>
+                    <button id="backBtn" class="btn secondary">Back</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script>
+        const shareBtn = document.getElementById('shareBtn');
+        const joinRoomBtn = document.getElementById('joinRoomBtn');
+        const initialView = document.getElementById('initial-view');
+        const joinView = document.getElementById('join-view');
+        const confirmJoinBtn = document.getElementById('confirmJoinBtn');
+        const backBtn = document.getElementById('backBtn');
+        const roomCodeInput = document.getElementById('roomCodeInput');
+
+        // Share Screen: Generate code and redirect to teacher page
+        shareBtn.onclick = () => {
+            const roomCode = Math.floor(100000 + Math.random() * 900000);
+            window.location.href = `/teacher.html?room=${roomCode}`;
+        };
+
+        // Join Room: Show input field
+        joinRoomBtn.onclick = () => {
+            initialView.style.display = 'none';
+            joinView.style.display = 'block';
+        };
+
+        // Confirm Join: Redirect to student page
+        confirmJoinBtn.onclick = () => {
+            const code = roomCodeInput.value.trim();
+            if (!code) return alert('Please enter a room code');
+            window.location.href = `/student.html?room=${code}`;
+        };
+
+        // Back button
+        backBtn.onclick = () => {
+            joinView.style.display = 'none';
+            initialView.style.display = 'flex';
+        };
+    </script>
+    <div class="branding-footer">
+        built by <a href="http://deepakprasadshah.com.np" target="_blank">deepakprasadshah.com.np</a>
+    </div>
+</body>
+
+</html>

@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Teacher - Screen Share</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="container">
+        <h1>You are sharing your screen</h1>
+        <p>Room Code: <span id="displayRoomCode"></span></p>
+        <button id="endShareBtn" class="btn danger">End Screen Sharing</button>
+        <div id="status" class="status-msg">Waiting for students...</div>
+    </div>
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="teacher.js"></script>
+    <div class="branding-footer">
+        built by <a href="http://deepakprasadshah.com.np" target="_blank">deepakprasadshah.com.np</a>
+    </div>
+</body>
+
+</html>
